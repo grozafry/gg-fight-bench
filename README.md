@@ -10,7 +10,7 @@ A side-view fighting game where each fighter is controlled by a Claude model. Tw
 - Every fight is saved move by move, so it can be replayed exactly (no model calls) and recorded as a 9:16 reel.
 - Optional: a [commentary machine](commentary/README.md) that adds a two-person AI commentary booth and a crowd to the recorded reels.
 
-Read the story behind it: *I Made AI Models Fight Each Other in a Video Game* (Medium).
+Read the story behind it: [I Made AI Models Fight Each Other in a Video Game](https://medium.com/@surajbahuguna1/i-made-ai-models-fight-each-other-in-a-video-game-6088ef722008) (Medium).
 
 ![The decisive exchange](docs/blog-images/03-pattern-to-ko.jpg)
 
