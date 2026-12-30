@@ -63,4 +63,6 @@ Full details (rules, API, file layout): [docs/AGENT_CONTEXT.md](docs/AGENT_CONTE
 
 ## License
 
-MIT
+[Apache License 2.0](LICENSE). If you redistribute this code or build on it, keep the [NOTICE](NOTICE) file with it, as the licence requires.
+
+If you use GG Fight Bench in a video, post or project, a credit and a link back to this repo is appreciated.
