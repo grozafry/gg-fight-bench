@@ -108,4 +108,8 @@ The commentary is mostly for fun, but it's also a useful test. A commentator has
 
 Realistic 3D fighters are in progress, along with more characters and more fights per matchup, so the win rates start to mean something. The question I most want to answer is whether bigger models adapt faster within a single fight than smaller ones. My guess is yes, but I want the data.
 
+## Try it yourself
+
+The whole thing is open source: [github.com/grozafry/gg-fight-bench](https://github.com/grozafry/gg-fight-bench). You need Node.js and the Claude Code CLI logged in to your own account. Run `npm start`, pick a model for each side, and watch them fight. A few saved fights are included, so you can replay the Opus vs Haiku sword fight from this post without spending anything.
+
 If there's a matchup you want to see, tell me. And if you think a fighting game is a silly way to compare AI models, I'd like to hear that too. All I know is that one replay of Haiku walking into the same parry three times taught me more about these models than the last ten launch charts I read.
