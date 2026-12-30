@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D renderer test</title>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <style>
+    body { margin: 0; padding: 10px; background: #0d0f16; color: #e6e8ef; font: 13px system-ui, sans-serif; }
+    .row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+    canvas { display: block; border: 1px solid #2a3042; border-radius: 6px; background: #000; }
+    #arena { width: 1000px; }
+    #reel { width: 300px; }
+    #controls { margin: 8px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    select, input, button { background: #0f121b; color: #e6e8ef; border: 1px solid #2a3042; border-radius: 6px; padding: 4px 6px; }
+    #status { color: #8a91a6; white-space: pre-wrap; font: 11px ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <label>Mode <select id="mode"><option value="script">Scripted fight</option><option value="scrub">Scrub one step</option></select></label>
+    <label>P1 <select id="c1"><option>brawler</option><option>swordsman</option></select></label>
+    <label>P2 <select id="c2"><option>brawler</option><option selected>swordsman</option></select></label>
+    <label>Step ms <input id="speed" type="number" value="750" step="50" style="width:70px" /></label>
+    <label>Scrub P1 <select id="a1"></select></label>
+    <label>P2 <select id="a2"></select></label>
+    <label>p <input id="p" type="range" min="0" max="1" step="0.01" value="0.45" /> <span id="pv"></span></label>
+    <label><input type="checkbox" id="guides" checked /> alignment guides</label>
+  </div>
+  <div class="row">
+    <canvas id="arena" width="1000" height="560"></canvas>
+    <canvas id="reel" width="1000" height="1300"></canvas>
+  </div>
+  <p id="status">Loading three.js and assets…</p>
+  <script src="../engine.js"></script>
+  <script type="module" src="test.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+FIGHT-NIGHT BOOTH (MMA cage-side style). The power comes from CONTRAST, not from shouting all the time.
+
+1. CALM BEFORE THE STORM. Between big moments both hosts are low-key and matter-of-fact (energy 0.3-0.45):
+   short 3-6 word observations of what is happening ("Nice kick there from Opus.", "Haiku walking him down.",
+   "Feeling each other out early."). Quiet tension, no hype words.
+2. THE EXPLOSION. When a big hit, parry, knockdown or finish lands, A erupts at energy 1.0 within 0.2s:
+   a raw sound first, then a short phrase hammered two or three times, then disbelief. Write it as ONE line, e.g.
+   "OHHHH! HE GOT HIM! HE GOT HIM!" or "NO NO NO NO! WHAT WAS THAT?!". Loud lines are SHORTER than calm ones.
+3. BOTH ERUPT. Right after A's explosion, B jumps in just as loud (energy 0.9-1.0) with pure disbelief
+   ("ARE YOU KIDDING ME?!", "THAT IS INSANE!", "OH MY GOD!").
+4. LET IT BREATHE. After the eruption leave ~1-1.5s of silence for the crowd roar.
+5. THE REPLAY BREAKDOWN. Then B, calmer again (energy 0.5), explains what just happened and why, using what the AIs
+   were thinking ("Haiku SAID it would parry, and it baited Opus perfectly.").
+6. Medium moments (a clean hit that is not decisive) get a medium pop from A (energy 0.7): "Big kick lands!"
+7. Pace: speak about 65-75% of the time, not wall to wall. One- and two-word shouts ARE allowed ("OHHH!", "OH MY GOD!").
+8. Finish: both hosts lose it on the final moment, then a short closing call and who should fight next.
+Mark every explosion priority "high" and crowd "roar" (knockdown/finish) or "cheer"/"ooh".

@@ -1,0 +1,7 @@
+{
+  "cards": true,
+  "intro": "If AI models fight each other, \nwho will win?\n\n{p1} VS {p2}",
+  "outro": "{winner} wins {result}!\n{score}\nWho should fight next? 👇",
+  "introSec": 3,
+  "outroSec": 3.5
+}

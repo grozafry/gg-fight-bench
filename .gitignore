@@ -1,0 +1,32 @@
+# secrets / local config
+.env
+.env.*
+*.pem
+*.key
+.claude/
+
+# dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# large / generated / licensed files
+backups/
+data/videos/
+data/fights/*.tmp
+commentary/.work/
+commentary/models/
+commentary/samples/
+commentary/voice/
+commentary/assets/crowd/*.wav
+public/assets/mixamo/**/*.fbx
+public/assets/mixamo/characters/
+public/assets/mixamo/anims/
+docs/blog-images/post.json
+
+# virtualenvs
+.venv/
+venv/
+*-env/
+.kokoro-env/

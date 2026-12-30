@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GG Fight Bench</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>GG FIGHT <span>BENCH</span></h1>
+    <p>A fighting benchmark for AI models. Two robots, two independent LLM brains — each plans its next moves blind, then they collide.</p>
+    <nav class="tabs">
+      <button class="tab" data-tab="live">Live fight</button>
+      <button class="tab" data-tab="replays">Replays</button>
+      <button class="tab" data-tab="moves">Moves</button>
+    </nav>
+  </header>
+
+  <section class="setup live-only">
+    <div class="fighter-select p1">
+      <label>Player 1 brain</label>
+      <select id="model1"></select>
+      <label>Character</label>
+      <select id="char1"></select>
+      <label>Display name (optional)</label>
+      <input id="name1" value="" maxlength="20" placeholder="Model name" />
+    </div>
+    <div class="settings">
+      <label>Moves per turn <input id="steps" type="number" min="1" max="5" value="3" /></label>
+      <label>Max turns <input id="maxTurns" type="number" min="1" max="50" value="8" /></label>
+      <label>Fights in series <input id="series" type="number" min="1" max="50" value="1" /></label>
+      <div class="buttons">
+        <button id="fightBtn" class="primary">FIGHT!</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+    </div>
+    <div class="fighter-select p2">
+      <label>Player 2 brain</label>
+      <select id="model2"></select>
+      <label>Character</label>
+      <select id="char2"></select>
+      <label>Display name (optional)</label>
+      <input id="name2" value="" maxlength="20" placeholder="Model name" />
+    </div>
+  </section>
+
+  <section class="replays replays-only">
+    <div class="replay-controls">
+      <label>Video format
+        <select id="format">
+          <option value="landscape">Landscape (arena)</option>
+          <option value="reel">Reel 9:16 (1080×1920)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="recordVideo" /> Record video while replaying</label>
+      <button id="stopReplayBtn" disabled>Stop</button>
+      <button id="refreshReplays" class="small">↻ Refresh</button>
+    </div>
+    <p class="hint">Replays play back the saved moves exactly — no LLM calls. With recording on, the video (with sound) is saved to the library below when the replay ends. Keep this tab visible while it records.</p>
+
+    <details class="cards-editor" open>
+      <summary>Intro &amp; outro cards</summary>
+      <label class="check"><input type="checkbox" id="cardsOn" checked /> Show a black title card before and after the fight</label>
+      <label class="check"><input type="checkbox" id="showcaseOn" checked /> Move showcase: before the bell, both fighters show off 3 signature moves (live fights too)</label>
+      <div class="cards-grid">
+        <label>Intro text <textarea id="introText" rows="3"></textarea></label>
+        <label>Outro text <textarea id="outroText" rows="3"></textarea></label>
+        <label>Intro seconds <input id="introSec" type="number" min="1" max="15" step="0.5" value="3" /></label>
+        <label>Outro seconds <input id="outroSec" type="number" min="1" max="15" step="0.5" value="3.5" /></label>
+      </div>
+      <p class="hint">One line per row. Placeholders: <code>{p1}</code> <code>{p2}</code> fighter names,
+        <code>{c1}</code> <code>{c2}</code> characters, <code>{winner}</code> <code>{loser}</code>, <code>{score}</code>, <code>{result}</code> (by KO / on points), <code>{moves}</code>.
+        Saved automatically. <button id="resetCards" class="small">Reset to default</button></p>
+    </details>
+
+    <div class="replay-table">
+      <table id="replayList">
+        <thead><tr><th>When</th><th>Player 1</th><th>Player 2</th><th>Winner</th><th>Final HP</th><th>Moves</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="videos-head">
+      <h3>Saved videos</h3>
+      <button id="openFolder" class="small">📂 Open videos folder</button>
+    </div>
+    <p class="hint">Recorded videos are kept in <code id="videoFolder"></code> — they survive restarts. Download one and send it to your phone (AirDrop, Google Drive, etc.) to post on Instagram.</p>
+    <div id="videoList" class="video-list"></div>
+  </section>
+
+  <section class="moves-only">
+    <div id="movesRef"></div>
+  </section>
+
+  <div class="toolbar fight-only">
+    <button id="soundBtn" class="small">🔊 Sound on</button>
+    <label>Speed
+      <select id="speed">
+        <option value="1100">Slow</option>
+        <option value="750" selected>Normal</option>
+        <option value="400">Fast</option>
+        <option value="120">Turbo</option>
+      </select>
+    </label>
+    <label>Fighters
+      <select id="renderer">
+        <option value="3d">3D realistic</option>
+        <option value="2d">2D classic</option>
+      </select>
+    </label>
+  </div>
+
+  <canvas id="arena" class="fight-only" width="1000" height="560"></canvas>
+  <canvas id="reel" class="fight-only" width="1080" height="1920"></canvas>
+
+  <section class="brains fight-only">
+    <div class="brain p1">
+      <h3><span id="brainTitle1">P1</span> <small id="brainMeta1"></small></h3>
+      <div class="plan" id="plan1"></div>
+      <p class="thought" id="thought1">Waiting for the bell…</p>
+      <p class="shout" id="shout1"></p>
+      <details class="ctx"><summary>What the brain saw</summary><pre id="ctx1">Nothing yet.</pre></details>
+    </div>
+    <div class="brain p2">
+      <h3><span id="brainTitle2">P2</span> <small id="brainMeta2"></small></h3>
+      <div class="plan" id="plan2"></div>
+      <p class="thought" id="thought2">Waiting for the bell…</p>
+      <p class="shout" id="shout2"></p>
+      <details class="ctx"><summary>What the brain saw</summary><pre id="ctx2">Nothing yet.</pre></details>
+    </div>
+  </section>
+
+  <section class="bottom fight-only">
+    <div class="log-wrap">
+      <h3>Fight log</h3>
+      <ul id="log"></ul>
+    </div>
+    <div class="board-wrap">
+      <h3>Model leaderboard <button id="refreshBoard" class="small">↻</button></h3>
+      <table id="board">
+        <thead><tr><th>Model · character</th><th>Fights</th><th>W</th><th>L</th><th>D</th><th>KOs</th><th>Win %</th><th>Avg dmg dealt</th><th title="Average number of moves its fights lasted">Avg fight length</th><th title="Average moves needed to win by KO (lower = more dominant)">Moves to KO win</th><th>Cost</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script type="module" src="render3d/boot.js"></script>
+  <script src="engine.js"></script>
+  <script src="sfx.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

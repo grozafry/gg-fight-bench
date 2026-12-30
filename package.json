@@ -1,0 +1,7 @@
+{
+  "name": "gg-fight-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Side-view robot fighting sim where each robot is driven by a Claude model brain",
+  "scripts": { "start": "node server.js" }
+}
