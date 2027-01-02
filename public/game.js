@@ -137,12 +137,14 @@ function envelope(p, start = 0.1, up = 0.32, down = 0.62, end = 0.92) {
   return 1 - ease((p - down) / (end - down));
 }
 const poseFor = (r, name) => (r.character === 'swordsman' && SWORD_POSES[name]) || POSES[name] || POSES.guard;
+// The pose tables are shared by every frame: freeze them so no caller can bend a stance for good.
+for (const t of [POSES, SWORD_POSES]) Object.values(t).forEach(Object.freeze);
 const snap = (t) => { const c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };   // fast, small overshoot
 
 function timelinePose(r, keys, p) {
   let i = 0;
   while (i < keys.length - 1 && p >= keys[i + 1][0]) i++;
-  if (i === keys.length - 1) return poseFor(r, keys[i][1]);
+  if (i === keys.length - 1) return { ...poseFor(r, keys[i][1]) };   // a copy: callers adjust it (spin_slash), the pose table must stay untouched
   const [p0, from] = keys[i], [p1, to, how] = keys[i + 1];
   const t = clamp((p - p0) / (p1 - p0), 0, 1);
   return blend(poseFor(r, from), poseFor(r, to), how === 'snap' ? snap(t) : ease(t));
